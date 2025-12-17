@@ -14,7 +14,9 @@ function Navbar() {
                 <Link to="/solutions" className='nav'>Solutions</Link>
                 <Link to="/about" className='nav'>About</Link>
             </div>
-            <button className='Start'>Start now</button>
+
+            <Link to='/login' className='Start'>Start now</Link>
+
         </div>
         <Outlet/>
         <Footer/>
