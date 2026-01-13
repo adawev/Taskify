@@ -1,4 +1,3 @@
-// import React from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
 import { Dropdown } from 'react-bootstrap';
 import logo from '../../images/taskify_logo.png';
@@ -53,10 +52,6 @@ const Sidebar = () => {
                     </Dropdown.Toggle>
 
                     <Dropdown.Menu>
-                        <Dropdown.Item onClick={() => navigate('/profile')}>
-                            <i className="bi bi-person"></i> Profile
-                        </Dropdown.Item>
-                        <Dropdown.Divider />
                         <Dropdown.Item onClick={() => navigate('/')}>
                             <i className="bi bi-box-arrow-right"></i> Logout
                         </Dropdown.Item>

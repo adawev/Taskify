@@ -4,6 +4,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { toast } from 'sonner';
 import TaskCard from '../components/TaskCard/TaskCard';
 import AddTaskModal from '../components/Modals/AddTaskModal';
+import EditTaskModal from '../components/Modals/EditTaskModal';
 import { getTasks, updateTaskStatusAction } from '../store/actions/taskActions';
 import './TeamPage.scss';
 
@@ -12,6 +13,8 @@ const MyTasksPage = () => {
     const { list: tasks = [], loading } = useSelector(state => state.tasks);
     const [activeTab, setActiveTab] = useState('all');
     const [showAddTaskModal, setShowAddTaskModal] = useState(false);
+    const [showEditTaskModal, setShowEditTaskModal] = useState(false);
+    const [selectedTask, setSelectedTask] = useState(null);
     const [draggedTask, setDraggedTask] = useState(null);
 
     useEffect(() => {
@@ -58,6 +61,11 @@ const MyTasksPage = () => {
     };
 
     const counts = getTaskCounts();
+
+    const handleTaskClick = (task) => {
+        setSelectedTask(task);
+        setShowEditTaskModal(true);
+    };
 
     return (
         <div className="team-page">
@@ -127,6 +135,7 @@ const MyTasksPage = () => {
                                             key={task.id}
                                             task={task}
                                             onDragStart={handleDragStart}
+                                            onClick={handleTaskClick}
                                         />
                                     ))
                             }
@@ -150,6 +159,7 @@ const MyTasksPage = () => {
                                             key={task.id}
                                             task={task}
                                             onDragStart={handleDragStart}
+                                            onClick={handleTaskClick}
                                         />
                                     ))
                             }
@@ -173,6 +183,7 @@ const MyTasksPage = () => {
                                             key={task.id}
                                             task={task}
                                             onDragStart={handleDragStart}
+                                            onClick={handleTaskClick}
                                         />
                                     ))
                             }
@@ -183,7 +194,15 @@ const MyTasksPage = () => {
             <AddTaskModal
                 show={showAddTaskModal}
                 onHide={() => setShowAddTaskModal(false)}
-                teamId="my-tasks"
+            />
+
+            <EditTaskModal
+                show={showEditTaskModal}
+                onHide={() => {
+                    setShowEditTaskModal(false);
+                    setSelectedTask(null);
+                }}
+                task={selectedTask}
             />
         </div>
     );

@@ -1,14 +1,18 @@
 import React, { useState } from 'react';
 import { Modal, Button, Form } from 'react-bootstrap';
+import { useDispatch } from 'react-redux';
 import { toast } from 'sonner';
+import { createTeam, getTeams } from '../../store/actions/teamActions';
 import './Modals.scss';
 
 const CreateTeamModal = ({ show, onHide }) => {
+    const dispatch = useDispatch();
     const [formData, setFormData] = useState({
         name: '',
         description: '',
     });
     const [validated, setValidated] = useState(false);
+    const [loading, setLoading] = useState(false);
 
     const handleChange = (e) => {
         const { name, value } = e.target;
@@ -18,7 +22,7 @@ const CreateTeamModal = ({ show, onHide }) => {
         }));
     };
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
         const form = e.currentTarget;
 
@@ -28,12 +32,19 @@ const CreateTeamModal = ({ show, onHide }) => {
             return;
         }
 
-        toast.success('Team created successfully!');
+        setLoading(true);
 
-        // Reset form and close
-        setFormData({ name: '', description: '' });
-        setValidated(false);
-        onHide();
+        dispatch(createTeam(formData));
+
+        setTimeout(() => {
+            dispatch(getTeams());
+            toast.success('Team created successfully!');
+            setLoading(false);
+
+            setFormData({ name: '', description: '' });
+            setValidated(false);
+            onHide();
+        }, 500);
     };
 
     const handleClose = () => {
@@ -77,11 +88,11 @@ const CreateTeamModal = ({ show, onHide }) => {
                     </Form.Group>
                 </Modal.Body>
                 <Modal.Footer>
-                    <Button variant="secondary" onClick={handleClose}>
+                    <Button variant="secondary" onClick={handleClose} disabled={loading}>
                         Cancel
                     </Button>
-                    <Button variant="primary" type="submit">
-                        Create Team
+                    <Button variant="primary" type="submit" disabled={loading}>
+                        {loading ? 'Creating...' : 'Create Team'}
                     </Button>
                 </Modal.Footer>
             </Form>

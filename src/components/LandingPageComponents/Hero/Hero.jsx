@@ -1,6 +1,5 @@
 import './style.scss'
 
-// import Dashboard from './images/Dashboard.png'
 function Hero() {
     return <div className={"HeroLandingPage"}>
         <div className="HeroLandingPage">

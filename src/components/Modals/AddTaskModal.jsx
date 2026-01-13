@@ -5,7 +5,7 @@ import { toast } from 'sonner';
 import { createTask, getTasks } from '../../store/actions/taskActions';
 import './Modals.scss';
 
-const AddTaskModal = ({ show, onHide, teamId }) => {
+const AddTaskModal = ({ show, onHide }) => {
     const dispatch = useDispatch();
 
     const [formData, setFormData] = useState({
@@ -58,7 +58,6 @@ const AddTaskModal = ({ show, onHide, teamId }) => {
             title: '',
             description: '',
             status: 'todo',
-            assignedTo: [],
         });
         setValidated(false);
         onHide();

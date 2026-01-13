@@ -37,7 +37,7 @@ export const createTask = (taskData) => (dispatch) => {
             url: "tasks/",
             method: "POST",
             data: {
-                name: taskData.title,
+                title: taskData.title,
                 description: taskData.description || "",
                 status: taskData.status || "todo",
                 due_date: taskData.dueDate || null,
@@ -58,7 +58,7 @@ export const updateTask = (taskId, taskData) => (dispatch) => {
             url: `tasks/${taskId}/`,
             method: "PATCH",
             data: {
-                name: taskData.title,
+                title: taskData.title,
                 description: taskData.description,
                 status: taskData.status,
                 due_date: taskData.dueDate,
