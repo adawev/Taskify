@@ -35,7 +35,7 @@ function Footer() {
                         </ul>
                     </div>
                     <div className="col ">
-                        <hr className='line' />
+                        <hr className='line'/>
 
                         <div className="col">
                             <h2 className="resreved">

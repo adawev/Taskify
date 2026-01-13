@@ -9,7 +9,6 @@ const teamsSlice = createSlice({
         error: null,
     },
     reducers: {
-        // Fetch all teams
         getTeamsRequest: (state) => {
             state.loading = true;
             state.error = null;
@@ -23,21 +22,6 @@ const teamsSlice = createSlice({
             state.error = action.payload;
         },
 
-        // Get single team
-        getTeamRequest: (state) => {
-            state.loading = true;
-            state.error = null;
-        },
-        getTeamSuccess: (state, action) => {
-            state.loading = false;
-            state.currentTeam = action.payload;
-        },
-        getTeamFailure: (state, action) => {
-            state.loading = false;
-            state.error = action.payload;
-        },
-
-        // Create team
         createTeamRequest: (state) => {
             state.loading = true;
             state.error = null;
@@ -51,7 +35,6 @@ const teamsSlice = createSlice({
             state.error = action.payload;
         },
 
-        // Update team
         updateTeamRequest: (state) => {
             state.loading = true;
             state.error = null;
@@ -71,7 +54,6 @@ const teamsSlice = createSlice({
             state.error = action.payload;
         },
 
-        // Delete team
         deleteTeamRequest: (state) => {
             state.loading = true;
             state.error = null;
@@ -88,12 +70,7 @@ const teamsSlice = createSlice({
             state.error = action.payload;
         },
 
-        // Set current team
-        setCurrentTeam: (state, action) => {
-            state.currentTeam = action.payload;
-        },
 
-        // Clear error
         clearError: (state) => {
             state.error = null;
         },
@@ -104,9 +81,6 @@ export const {
     getTeamsRequest,
     getTeamsSuccess,
     getTeamsFailure,
-    getTeamRequest,
-    getTeamSuccess,
-    getTeamFailure,
     createTeamRequest,
     createTeamSuccess,
     createTeamFailure,
@@ -116,8 +90,6 @@ export const {
     deleteTeamRequest,
     deleteTeamSuccess,
     deleteTeamFailure,
-    setCurrentTeam,
-    clearError,
 } = teamsSlice.actions;
 
 export default teamsSlice.reducer;

@@ -34,8 +34,8 @@ function Solutions() {
 
             <div className="card__items">
 
-                <div className="row">
-                    <div className="col-4">
+                <div className="row justify-content-center ml-2">
+                    <div className="col-12 col-md-6 col-lg-4 mb-4">
                         {/* Card 1 */}
                         <div className="card__item card__item1">
                             <div className="card__image">
@@ -52,7 +52,7 @@ function Solutions() {
                         {/* /Card 1 */}
                     </div>
 
-                    <div className="col-4">
+                    <div className="col-12 col-md-6 col-lg-4 mb-4">
                         {/* Card 2 */}
                         <div className="card__item card__item2">
                             <div className="card__image">
@@ -71,7 +71,7 @@ function Solutions() {
                         {/* /Card 2 */}
                     </div>
 
-                    <div className="col-4">
+                    <div className="col-12 col-md-6 col-lg-4 mb-4">
                         {/* Card 3 */}
                         <div className="card__item card__item3">
                             <div className="card__image">
@@ -92,9 +92,9 @@ function Solutions() {
                 </div>
 
 
-                <div className="row">
+                <div className="row justify-content-center">
 
-                    <div className="col-3">
+                    <div className="col-12 col-md-6 col-lg-4 mb-4">
                         {/* Card 4 */}
                         <div className="card__item card__item4">
                             <div className="card__image">
@@ -113,7 +113,7 @@ function Solutions() {
                         {/* /Card 4 */}
                     </div>
 
-                    <div className="col-3">
+                    <div className="col-12 col-md-6 col-lg-4 mb-4">
                         {/* Card 5 */}
                         <div className="card__item card__item5">
                             <div className="card__image">
@@ -129,7 +129,7 @@ function Solutions() {
                         {/* /Card 5 */}
                     </div>
 
-                    <div className="col-3">
+                    <div className="col-12 col-md-6 col-lg-4 mb-4">
                         {/* Card 6 */}
                         <div className="card__item card__item6">
                             <div className="card__image">
